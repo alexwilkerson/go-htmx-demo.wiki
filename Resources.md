@@ -10,6 +10,7 @@
 ## templ
 * [Homepage](https://templ.guide/)
 * [GitHub Repo](https://github.com/a-h/templ/)
+* [VS Code Extension](https://marketplace.visualstudio.com/items?itemName=a-h.templ)
 
 ## Alpine.js
 * [Homepage](https://alpinejs.dev/)
