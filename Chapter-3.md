@@ -42,7 +42,7 @@ func main() {
 		),
 	)
 
-	log.Fatal(http.ListenAndServe(":7331", sessionManager.LoadAndSave(mux)))
+	log.Fatal(http.ListenAndServe(":3000", sessionManager.LoadAndSave(mux)))
 }
 ```
 * Add `petname`: `go get github.com/dustinkirkland/golang-petname`
