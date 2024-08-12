@@ -35,3 +35,40 @@ mux.HandleFunc("GET /hello", func(w http.ResponseWriter, r *http.Request) {
       - templ generate --watch --proxy=http://localhost:3000 --open-browser=false -v
 ```
 * In a new terminal, run `task templ-watch`. This opens a proxy server on port `7331` by default
+## Refactoring Index
+* Move `templates/index.html` to `internal/components/index.templ` and update
+```go
+package components
+
+templ Index() {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<script src="/static/scripts/htmx.min.js"></script>
+			<script defer src="/static/scripts/alpine.min.js"></script>
+			<title>htmx Demo</title>
+		</head>
+		<body>
+			<h1>htmx Demo</h1>
+			<p>Hello, New York Times!</p>
+			<div x-data="{ error: false }">
+				<button
+					hx-get="/button"
+					hx-swap="innerHTML"
+					hx-target="#count"
+					hx-trigger="load, click"
+					hx-indicator="#bars"
+					x-on:htmx:response-error="error = true"
+				>
+					Click me!
+				</button>
+				<img id="bars" class="htmx-indicator" src="/static/img/bars.svg"/>
+				<p id="count"></p>
+				<p x-show="error">An error occurred!</p>
+			</div>
+		</body>
+	</html>
+}
+``
