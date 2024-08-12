@@ -63,7 +63,7 @@ mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
 	sessionCount := sessionManager.GetInt(r.Context(), "count")
 	sessionManager.Put(r.Context(), "count", sessionCount+1)
 
-	w.Write([]byte(fmt.Sprintf("<p>%s</p><p>Global Count: %d</p><p>Session Count: %d</p>", user, count, sessionCount+1)))
+	w.Write([]byte(fmt.Sprintf("<p>User: %s</p><p>Global Count: %d</p><p>Session Count: %d</p>", user, count, sessionCount+1)))
 })
 ```
 # htmx Basics Cont'd
