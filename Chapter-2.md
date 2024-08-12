@@ -50,14 +50,6 @@ import (
 )
 
 func main() {
-	http.Handle("GET /static/*",
-		http.StripPrefix("/static/",
-			http.FileServer(
-				http.Dir("./static"),
-			),
-		),
-	)
-
 	http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "./templates/index.html")
 	})
@@ -65,6 +57,14 @@ func main() {
 	http.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("<p>Button clicked</p>"))
 	})
+
+	http.Handle("GET /static/*",
+		http.StripPrefix("/static/",
+			http.FileServer(
+				http.Dir("./static"),
+			),
+		),
+	)
 
 	log.Fatal(http.ListenAndServe(":3000", nil))
 }
