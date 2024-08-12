@@ -33,6 +33,7 @@ func main() {
 ```
 # htmx
 [Homepage](https://htmx.org/)
+## Setup
 * Make `static/scripts` folder
 * `cd static/scripts`
 * `wget https://unpkg.com/htmx.org@2.0.1/dist/htmx.min.js`
@@ -68,8 +69,15 @@ func main() {
 
 	log.Fatal(http.ListenAndServe(":3000", nil))
 }
+## hx-swap
 ```
-- Add to `templates/index.html`
+* Add to `templates/index.html`
 ```html
 <button hx-get="/button" hx-swap="outerHTML">Click me!</button>
+```
+## hx-target
+* Update `templates/index.html`
+```html
+<p id="hello">Hello, New York Times!"</p>
+<button hx-get="/button" hx-target="#hello">Click me!</button>
 ```
