@@ -68,7 +68,7 @@ mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
 ```
 # htmx Basics Cont'd
 ## hx-indicator
-* `mkdir `static/img` folder
+* `mkdir static/img folder
 * `cd static/img`
 * `wget https://htmx.org/img/bars.svg`
 * Update `templates/index.html`
