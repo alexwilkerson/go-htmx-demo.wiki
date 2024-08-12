@@ -27,3 +27,6 @@
 # Tailwind CSS
 * [Homepage](https://tailwindcss.com/)
 * [Component Library](https://tailwindui.com/)
+
+# Recommended Reading
+* [HATEOAS](https://htmx.org/essays/hateoas/)
