@@ -1,4 +1,11 @@
 # Steps
+
+## Create Repo
+* `mkdir go-htmx-demo`
+* `cd go-htmx-demo`
+* `git init`
+* `go mod init`
+
 ## Air
 https://github.com/air-verse/air
 - `go install github.com/air-verse/air@latest`
