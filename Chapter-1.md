@@ -1,12 +1,10 @@
-# Steps
-
-## Init
+# Init
 * `mkdir go-htmx-demo`
 * `cd go-htmx-demo`
 * `git init`
 * `go mod init`
 
-## Create Server
+# Create Server
 - Create `cmd/server/main.go`
 ```go
 package main
@@ -25,7 +23,7 @@ func main() {
 }
 ```
 
-## Air
+# Air
 https://github.com/air-verse/air
 - `go install github.com/air-verse/air@latest`
 - `air init`
@@ -40,7 +38,7 @@ exclude_dir = ["node_modules", "assets", "tmp", "vendor", "testdata"]
 include_ext = ["go", "html"]
 ```
 
-## Task
+# Task
 https://taskfile.dev
 - `brew install go-task` OR `go install github.com/go-task/task/v3/cmd/task@latest`
 - Create `Taskfile.yml`
