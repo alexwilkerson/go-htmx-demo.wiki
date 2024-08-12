@@ -266,5 +266,9 @@ mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
   components.Index(user).Render(r.Context(), w)
 })
 ```
-
+* Add these to `.gitignore`
+```text
+internal/components/*.go
+internal/components/*.txt
+```
 # Checkpoint
