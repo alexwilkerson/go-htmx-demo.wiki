@@ -84,3 +84,12 @@ mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
 </button>
 <img id="bars" class="htmx-indicator" src="/static/img/bars.svg" />
 ```
+# Alpine.js
+[Homepage](https://alpinejs.dev/)
+* `cd static/scripts`
+* `wget -o alpine.min.js https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js alpin.min.js`
+* Add to `head` in `templates/index.html`
+```html
+<script defer src="/static/scripts/alpine.min.js"></script>
+```
+```
