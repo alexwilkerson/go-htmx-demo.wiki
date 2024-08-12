@@ -131,3 +131,57 @@ mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
   components.Base(c, "htmx Demo").Render(r.Context(), w)
 }
 ```
+## Better Composition
+* Update `internal/components/layouts.templ`
+```go
+package components
+
+templ Base(title string) {
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <script src="/static/scripts/htmx.min.js"></script>
+      <script defer src="/static/scripts/alpine.min.js"></script>
+      <link rel="stylesheet" href="/static/css/style.css"/>
+      <title>{ title }</title>
+    </head>
+    <body>
+      { children... }
+    </body>
+  </html>
+}
+```
+* Update `internal/components/index.templ`
+```go
+package components
+
+templ Index() {
+  @Base("htmx Demo") {
+    <h1>htmx Demo</h1>
+    <p>Hello, New York Times!</p>
+    <div x-data="{ error: false }">
+      <button
+        hx-get="/button"
+        hx-swap="innerHTML"
+        hx-target="#count"
+        hx-trigger="load, click"
+        hx-indicator="#bars"
+        x-on:htmx:response-error="error = true"
+      >
+        Click me!
+      </button>
+      <img id="bars" class="htmx-indicator" src="/static/img/bars.svg"/>
+      <p id="count"></p>
+      <p x-cloak x-show="error">An error occurred!</p>
+    </div>
+  }
+}
+```
+* Change `GET /` handler in `cmd/server/main.go` back
+```go
+mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+  components.Index().Render(r.Context(), w)
+})
+```
