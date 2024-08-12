@@ -52,18 +52,18 @@ petname "github.com/dustinkirkland/golang-petname"
 ```
 ```go
 mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
-	user := sessionManager.GetString(r.Context(), "user")
-	if user == "" {
-		user = petname.Generate(2, "-")
-		sessionManager.Put(r.Context(), "user", user)
-	}
+  user := sessionManager.GetString(r.Context(), "user")
+  if user == "" {
+    user = petname.Generate(2, "-")
+    sessionManager.Put(r.Context(), "user", user)
+  }
 
-	count++
+  count++
 
-	sessionCount := sessionManager.GetInt(r.Context(), "count")
-	sessionManager.Put(r.Context(), "count", sessionCount+1)
+  sessionCount := sessionManager.GetInt(r.Context(), "count")
+  sessionManager.Put(r.Context(), "count", sessionCount+1)
 
-	w.Write([]byte(fmt.Sprintf("<p>User: %s</p><p>Global Count: %d</p><p>Session Count: %d</p>", user, count, sessionCount+1)))
+  w.Write([]byte(fmt.Sprintf("<p>User: %s</p><p>Global Count: %d</p><p>Session Count: %d</p>", user, count, sessionCount+1)))
 })
 ```
 # htmx Basics Cont'd
