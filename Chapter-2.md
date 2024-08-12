@@ -31,7 +31,7 @@ func main() {
 	log.Fatal(http.ListenAndServe(":3000", nil))
 }
 ```
-# htmx
+# htmx Basics
 [Homepage](https://htmx.org/)
 ## Setup
 * Make `static/scripts` folder
