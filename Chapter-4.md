@@ -71,4 +71,4 @@ templ Index() {
 		</body>
 	</html>
 }
-``
+```
