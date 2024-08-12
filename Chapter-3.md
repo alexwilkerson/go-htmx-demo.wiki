@@ -107,8 +107,16 @@ mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
   </button>
   <img id="bars" class="htmx-indicator" src="/static/img/bars.svg" />
   <p id="count"></p>
-  <p style="display: none" x-show="error">An error occurred!</p>
+  <p x-show="error">An error occurred!</p>
 </div>
+```
+* Create file `static/css/style.css`
+```css
+[x-cloak] { display: none !important; }
+```
+* Update `templates/index.html`
+```html
+<p x-cloak x-show="error">An error occurred!</p>
 ```
 # Checkpoint
 https://github.com/alexwilkerson/go-htmx-demo/tree/chapter-3
