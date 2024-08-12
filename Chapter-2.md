@@ -141,3 +141,5 @@ func main() {
 	log.Fatal(http.ListenAndServe(":7331", nil))
 }
 ```
+# Chapter 1 Checkpoint
+https://github.com/alexwilkerson/go-htmx-demo/tree/chapter-1
