@@ -71,3 +71,9 @@ templ Index() {
   </html>
 }
 ```
+* Update `cmd/server/main.go` `GET /` handler
+```go
+mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+  components.Index().Render(r.Context(), w)
+}
+```
