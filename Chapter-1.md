@@ -11,6 +11,22 @@ https://github.com/air-verse/air
 - `go install github.com/air-verse/air@latest`
 - `air init`
 - `air`
+
+## Task
+https://taskfile.dev
+- `brew install go-task` OR `go install github.com/go-task/task/v3/cmd/task@latest`
+- Create `Taskfile.yml`
+```yaml
+version: '3'
+
+tasks:
+  watch:
+    desc: Watches go files and runs the server
+    cmds:
+      - air
+```
+
+## Create Server
 - Create `cmd/server/main.go`
 ```go
 package main
@@ -27,18 +43,4 @@ func main() {
 
 	log.Fatal(http.ListenAndServe(":3000", nil))
 }
-```
-
-## Task
-https://taskfile.dev
-- `brew install go-task` OR `go install github.com/go-task/task/v3/cmd/task@latest`
-- Create `Taskfile.yml`
-```yaml
-version: '3'
-
-tasks:
-  watch:
-    desc: Watches go files and runs the server
-    cmds:
-      - air
 ```
