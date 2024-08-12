@@ -1,6 +1,6 @@
 # Steps
 
-## Create Repo
+## Init
 * `mkdir go-htmx-demo`
 * `cd go-htmx-demo`
 * `git init`
