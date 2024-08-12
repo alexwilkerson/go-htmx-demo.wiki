@@ -92,3 +92,21 @@ mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
 ```html
 <script defer src="/static/scripts/alpine.min.js"></script>
 ```
+* Update `templates/index.html`
+```html
+<div x-data="{ error: false }">
+  <button
+    hx-get="/button"
+    hx-swap="innerHTML"
+    hx-target="#count"
+    hx-trigger="load, click"
+    hx-indicator="#bars"
+    x-on:htmx:response-error="error = true"
+  >
+    Click me!
+  </button>
+  <img id="bars" class="htmx-indicator" src="/static/img/bars.svg" />
+  <p id="count"></p>
+  <p x-show="error">An error occurred!</p>
+</div>
+```
