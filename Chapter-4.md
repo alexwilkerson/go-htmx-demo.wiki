@@ -35,7 +35,7 @@ mux.HandleFunc("GET /hello", func(w http.ResponseWriter, r *http.Request) {
 ```
 * In a new terminal, run `task templ-watch`. This opens a proxy server on port `7331` by default
 ## Refactoring Index
-* Move `templates/index.html` to `internal/components/index.templ` and update
+* Move & rename `templates/index.html` to `internal/components/index.templ` and update
 ```go
 package components
 
