@@ -45,24 +45,6 @@ func main() {
 	log.Fatal(http.ListenAndServe(":7331", sessionManager.LoadAndSave(mux)))
 }
 ```
-# htmx Basics Cont'd
-## hx-indicator
-* `mkdir `static/img` folder
-* `cd static/img`
-* `wget https://htmx.org/img/bars.svg`
-* Update `templates/index.html`
-```html
-<button
-  hx-get="/button"
-  hx-swap="innerHTML"
-  hx-target="#count"
-  hx-trigger="load, click"
-  hx-indicator="#bars"
->
-  Click me!
-</button>
-<img id="bars" class="htmx-indicator" src="/static/img/bars.svg" />
-```
 * Add `petname`: `go get github.com/dustinkirkland/golang-petname`
 * Update `cmd/server/main.go`
 ```go
@@ -83,4 +65,22 @@ mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
 
 	w.Write([]byte(fmt.Sprintf("<p>%s</p><p>Global Count: %d</p><p>Session Count: %d</p>", user, count, sessionCount+1)))
 })
+```
+# htmx Basics Cont'd
+## hx-indicator
+* `mkdir `static/img` folder
+* `cd static/img`
+* `wget https://htmx.org/img/bars.svg`
+* Update `templates/index.html`
+```html
+<button
+  hx-get="/button"
+  hx-swap="innerHTML"
+  hx-target="#count"
+  hx-trigger="load, click"
+  hx-indicator="#bars"
+>
+  Click me!
+</button>
+<img id="bars" class="htmx-indicator" src="/static/img/bars.svg" />
 ```
