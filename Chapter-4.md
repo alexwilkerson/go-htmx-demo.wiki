@@ -22,8 +22,7 @@ mux.HandleFunc("GET /hello", func(w http.ResponseWriter, r *http.Request) {
     sessionManager.Put(r.Context(), "user", user)
   }
 
-  c := components.Hello(user)
-  c.Render(r.Context(), w)
+  components.Hello(user).Render(r.Context(), w)
 })
 ```
 ## Add Task
