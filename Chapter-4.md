@@ -76,8 +76,8 @@ templ Index() {
 mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
   components.Index().Render(r.Context(), w)
 }
-## Composition
 ```
+## Composition
 * Create file `internal/components/layouts.templ`
 ```go
 package components
