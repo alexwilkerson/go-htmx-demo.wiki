@@ -65,7 +65,7 @@ templ Index() {
         </button>
         <img id="bars" class="htmx-indicator" src="/static/img/bars.svg"/>
         <p id="count"></p>
-        <p x-show="error">An error occurred!</p>
+        <p style="display: none" x-show="error">An error occurred!</p>
       </div>
     </body>
   </html>
