@@ -16,14 +16,14 @@ templ Hello(user string) {
 * Add `/hello` route to `cmd/server/main.go`
 ```go
 mux.HandleFunc("GET /hello", func(w http.ResponseWriter, r *http.Request) {
-	user := sessionManager.GetString(r.Context(), "user")
-	if user == "" {
-		user = petname.Generate(2, "-")
-		sessionManager.Put(r.Context(), "user", user)
-	}
+  user := sessionManager.GetString(r.Context(), "user")
+  if user == "" {
+    user = petname.Generate(2, "-")
+    sessionManager.Put(r.Context(), "user", user)
+  }
 
-	c := components.Hello(user)
-	c.Render(r.Context(), w)
+  c := components.Hello(user)
+  c.Render(r.Context(), w)
 })
 ```
 ## Add Task
