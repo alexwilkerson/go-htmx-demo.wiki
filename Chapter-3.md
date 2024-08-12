@@ -110,3 +110,5 @@ mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
   <p x-show="error">An error occurred!</p>
 </div>
 ```
+# Checkpoint
+https://github.com/alexwilkerson/go-htmx-demo/tree/chapter-3
