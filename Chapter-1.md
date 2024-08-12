@@ -30,8 +30,14 @@ https://github.com/air-verse/air
 - `go install github.com/air-verse/air@latest`
 - `air init`
 - Edit `.air.toml`
-```go
+```toml
 cmd = "go build -o ./tmp/main ./cmd/server/"
+```
+```toml
+exclude_dir = ["node_modules", "assets", "tmp", "vendor", "testdata"]
+```
+```toml
+include_ext = ["go", "html"]
 ```
 
 ## Task
