@@ -24,7 +24,7 @@ func main() {
 ```
 
 # Air
-https://github.com/air-verse/air
+[Homepage](https://github.com/air-verse/air)
 * `go install github.com/air-verse/air@latest`
 * `air init`
 * Edit `.air.toml`
@@ -39,7 +39,7 @@ include_ext = ["go", "html"]
 ```
 
 # Task
-https://taskfile.dev
+[Homepage](https://taskfile.dev)
 * `brew install go-task` OR `go install github.com/go-task/task/v3/cmd/task@latest`
 * Create `Taskfile.yml`
 ```yaml
