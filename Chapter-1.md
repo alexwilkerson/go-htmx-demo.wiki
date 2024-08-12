@@ -1,11 +1,4 @@
 # Steps
-
-## Init
-- `mkdir demo`
-- `cd demo`
-- `go mod init`
-- `touch main.go`
-
 ## Air
 https://github.com/air-verse/air
 - `go install github.com/air-verse/air@latest`
