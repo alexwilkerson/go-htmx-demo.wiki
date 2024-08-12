@@ -19,16 +19,16 @@
 package main
 
 import (
-	"log"
-	"net/http"
+  "log"
+  "net/http"
 )
 
 func main() {
-	http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, "./templates/index.html")
-	})
+  http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+    http.ServeFile(w, r, "./templates/index.html")
+  })
 
-	log.Fatal(http.ListenAndServe(":3000", nil))
+  log.Fatal(http.ListenAndServe(":3000", nil))
 }
 ```
 # htmx Basics
@@ -46,28 +46,28 @@ func main() {
 package main
 
 import (
-	"log"
-	"net/http"
+  "log"
+  "net/http"
 )
 
 func main() {
-	http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, "./templates/index.html")
-	})
+  http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+    http.ServeFile(w, r, "./templates/index.html")
+  })
 
-	http.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("<p>Button clicked</p>"))
-	})
+  http.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
+    w.Write([]byte("<p>Button clicked</p>"))
+  })
 
-	http.Handle("GET /static/*",
-		http.StripPrefix("/static/",
-			http.FileServer(
-				http.Dir("./static"),
-			),
-		),
-	)
+  http.Handle("GET /static/*",
+    http.StripPrefix("/static/",
+      http.FileServer(
+        http.Dir("./static"),
+      ),
+    ),
+  )
 
-	log.Fatal(http.ListenAndServe(":3000", nil))
+  log.Fatal(http.ListenAndServe(":3000", nil))
 }
 ```
 ## hx-get & hx-swap
@@ -112,33 +112,33 @@ func main() {
 package main
 
 import (
-	"fmt"
-	"log"
-	"net/http"
+  "fmt"
+  "log"
+  "net/http"
 )
 
 func main() {
-	count := 0
+  count := 0
 
-	http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, "./templates/index.html")
-	})
+  http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+    http.ServeFile(w, r, "./templates/index.html")
+  })
 
-	http.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
-		count++
+  http.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
+    count++
 
-		w.Write([]byte(fmt.Sprintf("<p>Count: %d</p>", count)))
-	})
+    w.Write([]byte(fmt.Sprintf("<p>Count: %d</p>", count)))
+  })
 
-	http.Handle("GET /static/*",
-		http.StripPrefix("/static/",
-			http.FileServer(
-				http.Dir("./static"),
-			),
-		),
-	)
+  http.Handle("GET /static/*",
+    http.StripPrefix("/static/",
+      http.FileServer(
+        http.Dir("./static"),
+      ),
+    ),
+  )
 
-	log.Fatal(http.ListenAndServe(":7331", nil))
+  log.Fatal(http.ListenAndServe(":7331", nil))
 }
 ```
 # Checkpoint
