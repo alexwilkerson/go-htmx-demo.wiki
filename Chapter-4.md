@@ -245,3 +245,31 @@ templ Base(title string) {
   </html>
 }
 ```
+## Refactor
+* Update `internal/components/index.templ`
+```go
+templ Index(user string) {
+  @Base("htmx Demo") {
+    <h1>htmx Demo</h1>
+    @Hello(user)
+```
+* Remove `GET /hello` handler in `cmd/server/main.go`
+* Update `GET /` handler in `cmd/server/main.go` to
+```go
+mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+  user := sessionManager.GetString(r.Context(), "user")
+  if user == "" {
+    user = petname.Generate(2, "-")
+    sessionManager.Put(r.Context(), "user", user)
+  }
+
+  components.Index(user).Render(r.Context(), w)
+})
+```
+* Add these to `.gitignore`
+```text
+internal/components/*.go
+internal/components/*.txt
+```
+
+# Checkpoint
