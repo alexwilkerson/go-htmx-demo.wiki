@@ -63,3 +63,24 @@ func main() {
 </button>
 <img id="bars" class="htmx-indicator" src="/static/img/bars.svg" />
 ```
+* Add `petname`: `go get github.com/dustinkirkland/golang-petname`
+* Update `cmd/server/main.go`
+```go
+petname "github.com/dustinkirkland/golang-petname"
+```
+```go
+mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
+	user := sessionManager.GetString(r.Context(), "user")
+	if user == "" {
+		user = petname.Generate(2, "-")
+		sessionManager.Put(r.Context(), "user", user)
+	}
+
+	count++
+
+	sessionCount := sessionManager.GetInt(r.Context(), "count")
+	sessionManager.Put(r.Context(), "count", sessionCount+1)
+
+	w.Write([]byte(fmt.Sprintf("<p>%s</p><p>Global Count: %d</p><p>Session Count: %d</p>", user, count, sessionCount+1)))
+})
+```
