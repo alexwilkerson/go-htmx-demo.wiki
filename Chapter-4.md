@@ -25,8 +25,8 @@ mux.HandleFunc("GET /hello", func(w http.ResponseWriter, r *http.Request) {
 	c := components.Hello(user)
 	c.Render(r.Context(), w)
 })
-## Add Task
 ```
+## Add Task
 * Add watch task to `Taskfile.tml`
 ```yaml
 templ-watch:
