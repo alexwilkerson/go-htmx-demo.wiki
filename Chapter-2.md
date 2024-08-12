@@ -10,7 +10,7 @@
 </head>
 <body>
   <h1>htmx Demo</h1>
-  <p>Hello, New York Times!"</p>
+  <p>Hello, New York Times!</p>
 </body>
 </html>
 ```
