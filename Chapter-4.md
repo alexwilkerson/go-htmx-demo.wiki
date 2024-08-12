@@ -1,5 +1,6 @@
 # templ
 [Homepage](https://templ.guide/)
+## Installation
 * `go install github.com/a-h/templ/cmd/templ@latest`
 * [VS Code extension](https://marketplace.visualstudio.com/items?itemName=a-h.templ)
 * `go get github.com/a-h/templ`
@@ -24,6 +25,7 @@ mux.HandleFunc("GET /hello", func(w http.ResponseWriter, r *http.Request) {
 	c := components.Hello(user)
 	c.Render(r.Context(), w)
 })
+## Add Task
 ```
 * Add watch task to `Taskfile.tml`
 ```yaml
