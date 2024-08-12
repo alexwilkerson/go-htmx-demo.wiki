@@ -110,6 +110,7 @@ mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
   <p x-show="error">An error occurred!</p>
 </div>
 ```
+* [Cloak Docs](https://alpinejs.dev/directives/cloak)
 * Create file `static/css/style.css`
 ```css
 [x-cloak] { display: none !important; }
