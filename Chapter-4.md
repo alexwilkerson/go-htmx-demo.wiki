@@ -185,3 +185,35 @@ mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
   components.Index().Render(r.Context(), w)
 })
 ```
+## Inline Scripting
+* Update `internal/components/index.templ`
+```go
+package components
+
+script printToConsole(s string) {
+  console.log(s);
+}
+
+templ Index() {
+  @Base("htmx Demo") {
+    <h1>htmx Demo</h1>
+    <p>Hello, New York Times!</p>
+    <div x-data="{ error: false }">
+      <button
+        hx-get="/button"
+        hx-swap="innerHTML"
+        hx-target="#count"
+        hx-trigger="load, click"
+        hx-indicator="#bars"
+        x-on:htmx:response-error="error = true"
+      >
+        Click me!
+      </button>
+      <img id="bars" class="htmx-indicator" src="/static/img/bars.svg"/>
+      <p id="count"></p>
+      <p x-cloak x-show="error">An error occurred!</p>
+      @printToConsole("Running JavaScript from a template!")
+    </div>
+  }
+}
+```
