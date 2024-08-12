@@ -35,7 +35,7 @@ func main() {
 [Homepage](https://htmx.org/)
 - Make `static/scripts` folder
 - `cd static/scripts`
-- `wget https://unpkg.com/htmx.org@2.0.1/dist/htmx.min.js`]
+- `wget https://unpkg.com/htmx.org@2.0.1/dist/htmx.min.js`
 - Add to `head` in `templates/index.html`
 ```html
 <script src="/static/scripts/htmx.min.js"></script>
