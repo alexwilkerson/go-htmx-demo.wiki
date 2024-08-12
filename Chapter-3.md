@@ -6,43 +6,43 @@
 package main
 
 import (
-	"fmt"
-	"log"
-	"net/http"
-	"time"
+  "fmt"
+  "log"
+  "net/http"
+  "time"
 
-	"github.com/alexedwards/scs/v2"
+  "github.com/alexedwards/scs/v2"
 )
 
 func main() {
-	count := 0
-	sessionManager := scs.New()
-	sessionManager.Lifetime = 24 * time.Hour
+  count := 0
+  sessionManager := scs.New()
+  sessionManager.Lifetime = 24 * time.Hour
 
-	mux := http.NewServeMux()
+  mux := http.NewServeMux()
 
-	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, "./templates/index.html")
-	})
+  mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+    http.ServeFile(w, r, "./templates/index.html")
+  })
 
-	mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
-		count++
+  mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
+    count++
 
-		sessionCount := sessionManager.GetInt(r.Context(), "count")
-		sessionManager.Put(r.Context(), "count", sessionCount+1)
+    sessionCount := sessionManager.GetInt(r.Context(), "count")
+    sessionManager.Put(r.Context(), "count", sessionCount+1)
 
-		w.Write([]byte(fmt.Sprintf("<p>Global Count: %d</p><p>Session Count: %d</p>", count, sessionCount+1)))
-	})
+    w.Write([]byte(fmt.Sprintf("<p>Global Count: %d</p><p>Session Count: %d</p>", count, sessionCount+1)))
+  })
 
-	mux.Handle("GET /static/*",
-		http.StripPrefix("/static/",
-			http.FileServer(
-				http.Dir("./static"),
-			),
-		),
-	)
+  mux.Handle("GET /static/*",
+    http.StripPrefix("/static/",
+      http.FileServer(
+        http.Dir("./static"),
+      ),
+    ),
+  )
 
-	log.Fatal(http.ListenAndServe(":3000", sessionManager.LoadAndSave(mux)))
+  log.Fatal(http.ListenAndServe(":3000", sessionManager.LoadAndSave(mux)))
 }
 ```
 * Add `petname`: `go get github.com/dustinkirkland/golang-petname`
