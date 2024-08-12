@@ -41,7 +41,7 @@ func main() {
 <script src="/static/scripts/htmx.min.js"></script>
 ```
 * Update `cmd/server/main.go`
-```go
+```suggestion
 package main
 
 import (
