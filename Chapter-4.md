@@ -32,4 +32,4 @@ desc: Watches and generates templ files
 cmds:
   - templ generate --watch --proxy=http://localhost:3000 --open-browser=false -v
 ```
-* In a new terminal, run `task templ-watch`. This opens a proxy server on port `7331`
+* In a new terminal, run `task templ-watch`. This opens a proxy server on port `7331` by default
