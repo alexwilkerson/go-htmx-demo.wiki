@@ -70,7 +70,7 @@ func main() {
 	log.Fatal(http.ListenAndServe(":3000", nil))
 }
 ```
-## hx-swap
+## hx-get & hx-swap
 * Add to `templates/index.html`
 ```html
 <button hx-get="/button" hx-swap="outerHTML">Click me!</button>
