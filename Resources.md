@@ -1,10 +1,15 @@
 ## htmx
 * [Homepage](https://htmx.org/)
 * [Hypermedia Systems Book](https://hypermedia.systems/) (Read free online)
+* [GitHub Repo](https://github.com/bigskysoftware/htmx)
 * [CDN for v2.0.0](https://unpkg.com/browse/htmx.org@2.0.1/dist/)
+
+## Air
+* [GitHub Repo](https://github.com/air-verse/air)
 
 ## templ
 * [Homepage](https://templ.guide/)
+* [GitHub Repo](https://github.com/a-h/templ/)
 
 ## Alpine.js
 * [Homepage](https://alpinejs.dev/)
@@ -12,6 +17,7 @@
 
 ## Task
 * [Homepage](https://taskfile.dev/)
+* [GitHub Repo](https://github.com/go-task/task)
 
 ## Tailwind CSS
 * [Homepage](https://tailwindcss.com/)
