@@ -1,1 +1,1 @@
-Welcome to the go-htmx-demo wiki!
+Here lies the Go HTMX Demo Wiki.
