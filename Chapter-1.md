@@ -5,7 +5,7 @@
 * `go mod init`
 
 # Create Server
-- Create `cmd/server/main.go`
+* Create `cmd/server/main.go`
 ```go
 package main
 
@@ -25,9 +25,9 @@ func main() {
 
 # Air
 https://github.com/air-verse/air
-- `go install github.com/air-verse/air@latest`
-- `air init`
-- Edit `.air.toml`
+* `go install github.com/air-verse/air@latest`
+* `air init`
+* Edit `.air.toml`
 ```toml
 cmd = "go build -o ./tmp/main ./cmd/server/"
 ```
@@ -40,8 +40,8 @@ include_ext = ["go", "html"]
 
 # Task
 https://taskfile.dev
-- `brew install go-task` OR `go install github.com/go-task/task/v3/cmd/task@latest`
-- Create `Taskfile.yml`
+* `brew install go-task` OR `go install github.com/go-task/task/v3/cmd/task@latest`
+* Create `Taskfile.yml`
 ```yaml
 version: '3'
 
@@ -51,3 +51,4 @@ tasks:
     cmds:
       - air
 ```
+* Run `task watch`
