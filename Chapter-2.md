@@ -31,3 +31,8 @@ func main() {
 	log.Fatal(http.ListenAndServe(":3000", nil))
 }
 ```
+# htmx
+[Homepage](https://htmx.org/)
+- Make `static/scripts` folder
+- `cd static/scripts`
+- `wget https://unpkg.com/htmx.org@2.0.1/dist/htmx.min.js`
