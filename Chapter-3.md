@@ -92,4 +92,3 @@ mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
 ```html
 <script defer src="/static/scripts/alpine.min.js"></script>
 ```
-```
