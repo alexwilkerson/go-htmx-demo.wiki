@@ -55,7 +55,9 @@ templ Index() {
 			<p>Hello, New York Times!</p>
 			<div x-data="{ error: false }">
 				<button
-					hx-get="/button"
+					hx-g
+***
+et="/button"
 					hx-swap="innerHTML"
 					hx-target="#count"
 					hx-trigger="load, click"
