@@ -2,7 +2,7 @@
 * [Homepage](https://htmx.org/)
 * [Hypermedia Systems Book](https://hypermedia.systems/) (Read free online)
 * [GitHub Repo](https://github.com/bigskysoftware/htmx)
-* [Discord](https://htmx.org/discord)
+* [htmx Discord Server](https://htmx.org/discord)
 * [CDN for v2.0.0](https://unpkg.com/browse/htmx.org@2.0.1/dist/)
 
 ## Air
