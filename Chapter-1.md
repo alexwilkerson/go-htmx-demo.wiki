@@ -11,7 +11,7 @@ https://github.com/air-verse/air
 - `go install github.com/air-verse/air@latest`
 - `air init`
 - `air`
-- Create `main.go`
+- Create `cmd/server/main.go`
 ```go
 package main
 
