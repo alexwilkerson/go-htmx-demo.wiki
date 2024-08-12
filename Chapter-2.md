@@ -33,10 +33,39 @@ func main() {
 ```
 # htmx
 [Homepage](https://htmx.org/)
-- Make `static/scripts` folder
-- `cd static/scripts`
-- `wget https://unpkg.com/htmx.org@2.0.1/dist/htmx.min.js`
-- Add to `head` in `templates/index.html`
+* Make `static/scripts` folder
+* `cd static/scripts`
+* `wget https://unpkg.com/htmx.org@2.0.1/dist/htmx.min.js`
+* Add to `head` in `templates/index.html`
 ```html
 <script src="/static/scripts/htmx.min.js"></script>
+```
+* Update `cmd/server/main.go`
+```go
+package main
+
+import (
+	"log"
+	"net/http"
+)
+
+func main() {
+	http.Handle("GET /static/*",
+		http.StripPrefix("/static/",
+			http.FileServer(
+				http.Dir("./static"),
+			),
+		),
+	)
+
+	http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "./templates/index.html")
+	})
+
+	http.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("<p>Button clicked</p>"))
+	})
+
+	log.Fatal(http.ListenAndServe(":3000", nil))
+}
 ```
