@@ -65,3 +65,38 @@ mux.HandleFunc("GET /leaderboard", func(w http.ResponseWriter, r *http.Request) 
   hx-trigger="load, every 2s"
 ></div>
 ```
+# Chat
+* Create file `internal/components/chat.templ`
+```go
+package components
+
+type Message struct {
+  User    string
+  Message string
+}
+
+templ Chat() {
+  <h2>Chat</h2>
+  @chatWindow(nil)
+  <form hx-post="/chat" hx-target="#chat">
+    <input type="text" name="message" placeholder="Type a message..." required/>
+    <button>Send</button>
+  </form>
+}
+
+templ chatWindow(messages []Message) {
+  <hr/>
+  <div
+    hx-get="/chat"
+    hx-trigger="load delay: 1s"
+    hx-swap="outerHTML"
+  >
+    for _, message := range messages {
+      <p>{ message.User }: { message.Message }</p>
+    }
+  </div>
+  <hr/>
+}
+```
+* This is a technique called [load polling](https://htmx.org/docs/#load_polling)
+
