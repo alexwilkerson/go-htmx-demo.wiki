@@ -70,33 +70,96 @@ mux.HandleFunc("GET /leaderboard", func(w http.ResponseWriter, r *http.Request) 
 ```go
 package components
 
+import "time"
+
 type Message struct {
+  ID      int
   User    string
   Message string
+  Time    time.Time
 }
 
 templ Chat() {
   <h2>Chat</h2>
-  @chatWindow(nil)
-  <form hx-post="/chat" hx-target="#chat">
-    <input type="text" name="message" placeholder="Type a message..." required/>
-    <button>Send</button>
+  <form
+    hx-post="/chat"
+    hx-swap="none"
+    hx-on::after-request="this.reset()"
+  >
+    <input type="text" name="message" placeholder="Type a message..." required autocomplete="off"/>
+    <button type="submit">Send</button>
   </form>
 }
 
-templ chatWindow(messages []Message) {
-  <hr/>
+css chatWindowClass() {
+  border: 1px solid white;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+templ ChatWindow(messages []Message) {
   <div
     hx-get="/chat"
-    hx-trigger="load delay: 1s"
+    hx-vars="{ window: true }"
+    hx-trigger="load delay:1s"
     hx-swap="outerHTML"
+    class={ chatWindowClass() }
   >
-    for _, message := range messages {
-      <p>{ message.User }: { message.Message }</p>
-    }
+    <ul id="chat">
+      for i := len(messages)-1; i >= 0; i-- {
+        <p>
+          { messages[i].Time.Format("15:04:05") } { messages[i].User }: { messages[i].Message }
+        </p>
+      }
+    </ul>
   </div>
-  <hr/>
 }
 ```
 * This is a technique called [load polling](https://htmx.org/docs/#load_polling)
+* Update `internal/components/index.templ` below the button `div`
+```go
+</div>
+@Chat()
+@ChatWindow(nil)
+```
+* Add `chat` slice to `cmd/server/main.go`
+* Hope you had fun! :D
+# Checkpoint
+https://github.com/alexwilkerson/go-htmx-demo/tree/chapter-5
+```go
+chat := []components.Message{}
+```
+* Add new handlers for the chat in `cmd/server/main.go`
+```go
+mux.HandleFunc("GET /chat", func(w http.ResponseWriter, r *http.Request) {
+  const chatSize = 10
 
+  window := r.URL.Query().Get("window")
+
+  if window == strings.ToLower("true") {
+    if len(chat) > chatSize {
+      chat = chat[len(chat)-chatSize:]
+    }
+
+    components.ChatWindow(chat).Render(r.Context(), w)
+    return
+  }
+
+  components.Chat().Render(r.Context(), w)
+})
+
+mux.HandleFunc("POST /chat", func(w http.ResponseWriter, r *http.Request) {
+  user := sessionManager.GetString(r.Context(), "user")
+  message := r.FormValue("message")
+
+  if message == "" {
+    return
+  }
+
+  chat = append(chat, components.Message{
+    User:    user,
+    Message: message,
+    Time:    time.Now(),
+  })
+})
+```
