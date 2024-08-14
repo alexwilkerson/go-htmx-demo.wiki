@@ -123,9 +123,6 @@ templ ChatWindow(messages []Message) {
 @ChatWindow(nil)
 ```
 * Add `chat` slice to `cmd/server/main.go`
-* Hope you had fun! :D
-# Checkpoint
-https://github.com/alexwilkerson/go-htmx-demo/tree/chapter-5
 ```go
 chat := []components.Message{}
 ```
@@ -163,3 +160,6 @@ mux.HandleFunc("POST /chat", func(w http.ResponseWriter, r *http.Request) {
   })
 })
 ```
+* Hope you had fun! :D
+# Checkpoint
+https://github.com/alexwilkerson/go-htmx-demo/tree/chapter-5
