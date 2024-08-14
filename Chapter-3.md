@@ -115,6 +115,10 @@ mux.HandleFunc("GET /button", func(w http.ResponseWriter, r *http.Request) {
 ```css
 [x-cloak] { display: none !important; }
 ```
+* Add to header in `templates/index.html`
+```html
+<link rel="stylesheet" href="/static/css/style.css"/>
+```
 * Update `templates/index.html`
 ```html
 <p x-cloak x-show="error">An error occurred!</p>
